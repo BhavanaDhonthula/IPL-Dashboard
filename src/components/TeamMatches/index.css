@@ -1,0 +1,20 @@
+/* Write your CSS here */
+.team-banner {
+  width: 100%;
+}
+
+.team-matches-container {
+  background-image: linear-gradient(to bottom, #d91c1f, #1e293b);
+  padding: 25px;
+  font-family: 'Bree Serif';
+  color: white;
+}
+
+.recent-match-cards-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 10px;
+  gap: 5px;
+  margin-top: 20px;
+}

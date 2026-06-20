@@ -1,0 +1,13 @@
+/* Write your CSS here */
+.notfound-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('https://assets.ccbp.in/frontend/react-js/ipl-dashboard-lg-bg.png');
+}
+
+.heading {
+  font-family: 'Bree Serif';
+  color: white;
+}

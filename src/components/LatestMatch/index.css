@@ -1,0 +1,43 @@
+* {
+  margin: 0px;
+  padding: 0px;
+}
+
+.latest-match-details-container {
+  display: flex;
+  padding: 20px;
+  background-color: #1e293b;
+  justify-content: space-between;
+}
+
+.competing-team-logo {
+  height: 200px;
+  width: 200px;
+}
+
+.innings-details-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.innings-details {
+  padding-bottom: 2px;
+}
+
+.sub-heading {
+  font-size: 20px;
+  padding-top: 5px;
+}
+
+.team-details-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.competing-team-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
