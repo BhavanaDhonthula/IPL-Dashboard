@@ -18,3 +18,19 @@
   gap: 5px;
   margin-top: 20px;
 }
+
+.back-btn-container {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px;
+}
+
+.back-btn {
+  background-color: #3189ee;
+  color: white;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}

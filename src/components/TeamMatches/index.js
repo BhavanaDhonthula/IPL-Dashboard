@@ -3,6 +3,7 @@ import Loader from 'react-loader-spinner'
 import LatestMatch from '../LatestMatch'
 import './index.css'
 import MatchCard from '../MatchCard'
+import RenderPieChart from '../RenderPieChart'
 
 class TeamMatches extends Component {
   state = {
@@ -11,6 +12,8 @@ class TeamMatches extends Component {
     recentMatchesDetails: [],
     isLoading: true,
   }
+
+  // #region Sample data
 
   componentDidMount() {
     this.getMatchDetails()
@@ -70,6 +73,11 @@ class TeamMatches extends Component {
     })
   }
 
+  onClickNavigateToHome = () => {
+    const {history} = this.props
+    history.replace('/')
+  }
+
   render() {
     const {
       isLoading,
@@ -81,37 +89,52 @@ class TeamMatches extends Component {
     console.log(teamBannerUrl)
 
     return (
-      <div>
-        {isLoading ? (
-          <div data-testid="loader">
-            <Loader type="Oval" color="#ffffff" height={50} width={50} />
-          </div>
-        ) : (
-          <div className="team-matches-container">
-            <div className="banner-img-container">
-              <img
-                src={teamBannerUrl}
-                alt="team banner"
-                className="team-banner"
-              />
+      <>
+        <div className="back-btn-container">
+          <button
+            onClick={this.onClickNavigateToHome}
+            type="button"
+            className="back-btn"
+          >
+            Back
+          </button>
+        </div>
+        <div>
+          {isLoading ? (
+            <div data-testid="loader">
+              <Loader type="Oval" color="#ffffff" height={50} width={50} />
             </div>
-            <div className="latest-matches-container">
-              <p className="latest-matches-text">Latest Matches</p>
-
-              <LatestMatch latestMatchDetails={latestMatchDetails} />
-            </div>
-
-            <ul className="recent-match-cards-container">
-              {recentMatchesDetails.map(eachRecentMatch => (
-                <MatchCard
-                  recentMatchDetails={eachRecentMatch}
-                  key={eachRecentMatch.id}
+          ) : (
+            <div className="team-matches-container">
+              <div className="banner-img-container">
+                <img
+                  src={teamBannerUrl}
+                  alt="team banner"
+                  className="team-banner"
                 />
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
+              </div>
+              <div className="latest-matches-container">
+                <p className="latest-matches-text">Latest Matches</p>
+
+                <LatestMatch latestMatchDetails={latestMatchDetails} />
+              </div>
+
+              <div className="pie-chart-container">
+                <RenderPieChart recentMatchDetails={recentMatchesDetails} />
+              </div>
+
+              <ul className="recent-match-cards-container">
+                {recentMatchesDetails.map(eachRecentMatch => (
+                  <MatchCard
+                    recentMatchDetails={eachRecentMatch}
+                    key={eachRecentMatch.id}
+                  />
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </>
     )
   }
 }
